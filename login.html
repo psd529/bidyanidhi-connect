@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লগ ইন — বিদ্যানিধি ঋণদান সমবায় সমিতি লিঃ</title>
+    <script src="assets/vendor/tailwind.js"></script>
+    <link rel="stylesheet" href="assets/vendor/fontawesome.css">
+    <link rel="stylesheet" href="assets/vendor/hind-siliguri.css">
+    <style>
+        :root{
+            --ink:#0b0b1a; --ink-2:#141432;
+            --plum:#2a0a3a; --royal:#3a1078;
+            --gold:#d4af37; --gold-2:#f5d97a; --copper:#c07a2c;
+            --cream:#faf7f0;
+        }
+        body { font-family: 'Hind Siliguri', sans-serif; margin:0; color:#e9e6f5; }
+
+        /* Obsidian aurora background — deep plum, royal, copper */
+        .glass-mesh-bg { position: relative; min-height: 100vh; overflow: hidden;
+            background: radial-gradient(1200px 800px at 10% 0%, #2a0a3a 0%, transparent 55%),
+                        radial-gradient(1000px 700px at 100% 100%, #3a1078 0%, transparent 55%),
+                        linear-gradient(160deg,#0b0b1a 0%, #141432 55%, #0b0b1a 100%);
+        }
+        .glass-mesh-bg::before {
+            content:''; position:absolute; inset:-40px; z-index:0; pointer-events:none;
+            background:
+              radial-gradient(circle at 18% 22%, rgba(212,175,55,0.30) 0%, transparent 45%),
+              radial-gradient(circle at 82% 18%, rgba(192,122,44,0.35) 0%, transparent 45%),
+              radial-gradient(circle at 50% 92%, rgba(122,58,181,0.45) 0%, transparent 55%),
+              radial-gradient(circle at 88% 78%, rgba(245,217,122,0.20) 0%, transparent 45%);
+            filter: blur(70px); opacity:0.9;
+            animation: aurora 22s ease-in-out infinite alternate;
+        }
+        @keyframes aurora {
+            0%{transform:translate3d(0,0,0) scale(1);}
+            100%{transform:translate3d(-14px,10px,0) scale(1.05);}
+        }
+        .glass-mesh-bg::after{
+            content:''; position:absolute; inset:0; pointer-events:none; opacity:.06;
+            background-image:
+              linear-gradient(rgba(212,175,55,.6) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(212,175,55,.6) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+        }
+        .glass-card {
+            position: relative; z-index: 2;
+            background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(250,247,240,0.94));
+            border: 1px solid rgba(212,175,55,0.45);
+            box-shadow:
+              0 30px 80px rgba(0,0,0,0.55),
+              0 0 0 1px rgba(255,255,255,0.6) inset,
+              0 0 60px rgba(212,175,55,0.18);
+            color:#1c1030;
+        }
+        .glass-card::before{
+            content:''; position:absolute; inset:0; border-radius:inherit; padding:1px;
+            background: linear-gradient(135deg, #d4af37, transparent 40%, transparent 60%, #c07a2c);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none;
+        }
+        .premium-crest{
+            width:72px; height:72px; margin:0 auto;
+            display:flex; align-items:center; justify-content:center;
+            border-radius:20px;
+            background: conic-gradient(from 210deg, #d4af37, #f5d97a, #c07a2c, #d4af37);
+            box-shadow: 0 10px 30px rgba(212,175,55,.45), inset 0 0 0 3px rgba(255,255,255,.35);
+            color:#2a0a3a; font-size: 28px;
+            position:relative;
+        }
+        .premium-crest::after{
+            content:''; position:absolute; inset:6px; border-radius:14px;
+            background: radial-gradient(circle at 30% 25%, #fff 0%, #faf7f0 40%, #efe6cc 100%);
+            z-index:-0;
+        }
+        .premium-crest i{ position:relative; z-index:1; }
+        .premium-tagline{
+            color: transparent;
+            background: linear-gradient(90deg, #c07a2c, #d4af37 50%, #c07a2c);
+            -webkit-background-clip: text; background-clip: text;
+        }
+        .premium-title{
+            color: transparent;
+            background: linear-gradient(90deg,#2a0a3a,#3a1078 50%,#2a0a3a);
+            -webkit-background-clip: text; background-clip: text;
+        }
+        .premium-input{
+            background: #fbfaf5;
+            border: 1.5px solid rgba(58,16,120,0.18);
+            border-radius: 12px;
+            transition: all .2s ease;
+            color:#1c1030;
+        }
+        .premium-input:focus{
+            outline:none;
+            border-color:#d4af37;
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.18);
+            background:#fff;
+        }
+        .premium-btn{
+            border-radius: 12px;
+            color:#faf7f0;
+            background: linear-gradient(135deg,#2a0a3a 0%, #3a1078 55%, #2a0a3a 100%);
+            border: 1px solid rgba(212,175,55,0.55);
+            box-shadow:
+              0 12px 30px rgba(58,16,120,0.45),
+              inset 0 1px 0 rgba(255,255,255,0.18);
+            position: relative; overflow:hidden;
+            letter-spacing:.02em;
+        }
+        .premium-btn::before{
+            content:''; position:absolute; inset:0;
+            background: linear-gradient(120deg, transparent 30%, rgba(245,217,122,.35) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform .8s ease;
+        }
+        .premium-btn:hover::before{ transform: translateX(100%); }
+        .premium-btn:hover{ box-shadow: 0 14px 34px rgba(58,16,120,0.55), 0 0 0 1px #d4af37 inset; }
+        .premium-code{
+            background: linear-gradient(135deg, #faf7f0, #efe6cc);
+            color:#3a1078;
+            padding: 2px 8px; border-radius: 6px;
+            border: 1px solid rgba(212,175,55,.45);
+            font-family: ui-monospace, Menlo, monospace;
+            font-weight: 700;
+        }
+        .glass-footer {
+            position: relative; z-index: 2;
+            color: rgba(245,217,122,0.85);
+            letter-spacing:.05em;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="glass-mesh-bg flex items-center justify-center px-4 py-10 min-h-screen">
+        <div class="w-full max-w-md">
+            <div class="glass-card rounded-2xl p-8">
+                <div class="text-center mb-6">
+                    <div class="premium-crest mb-3">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <p class="text-[11px] tracking-[0.3em] uppercase premium-tagline font-semibold mb-1">শ্রীশ্রী গুরু-গৌরাঙ্গ জয়তঃ</p>
+                    <h2 class="text-lg font-bold premium-title leading-tight">বিদ্যানিধি ঋণদান ও সমবায় সমিতি</h2>
+                    <p class="text-[11px] text-slate-500 mt-1 tracking-wider">PREMIUM ERP · CORE PLUS</p>
+                </div>
+                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">ইউজারনেম</label>
+                        <input type="text" id="login-username" autocomplete="username" class="premium-input w-full text-sm p-3" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">পাসওয়ার্ড</label>
+                        <input type="password" id="login-password" autocomplete="current-password" class="premium-input w-full text-sm p-3" required>
+                    </div>
+                    <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-lg"></div>
+                    <button type="submit" id="login-submit" class="premium-btn w-full font-bold text-sm py-3 disabled:opacity-60">
+                        <i class="fa-solid fa-right-to-bracket mr-1"></i> প্রবেশ করুন
+                    </button>
+                </form>
+                <div class="mt-5 pt-4 border-t border-slate-200/70 text-[12px] text-slate-600 text-center leading-relaxed font-semibold">
+                    আপনার আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।
+                </div>
+            </div>
+            <p class="glass-footer text-center text-xs mt-5">
+                © বিদ্যানিধি ঋণদান ও সমবায় সমিতি — সম্পূর্ণ ফ্রি প্রিমিয়াম সংস্করণ
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  LOGIN GATEWAY — শুধুমাত্র authentication ও session ইস্যু করে
+        //  সফল হলে sessionStorage সেট করে index.html-এ redirect করে
+        // ============================================================
+
+        const DB_NAME = 'BidyanidhiErpCoreDB';
+        const STORE   = 'core_store';
+        const PW_SALT = '::bidyanidhi-salt-v1'; // Must match index.html for hash compatibility
+
+        // If already logged in, jump straight to the dashboard.
+        try {
+            if(sessionStorage.getItem('bidyanidhi_logged_in') === 'true') {
+                window.location.replace('index.html');
+            }
+        } catch(e){}
+
+        function deleteDB() {
+            return new Promise((resolve) => {
+                const req = indexedDB.deleteDatabase(DB_NAME);
+                req.onsuccess = req.onerror = req.onblocked = () => resolve();
+            });
+        }
+
+        function rawOpenDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if(!db.objectStoreNames.contains(STORE)) {
+                        // MUST match index.html schema exactly (in-line keys via 'id')
+                        db.createObjectStore(STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror   = () => reject(req.error);
+            });
+        }
+
+        async function openDB() {
+            let db = await rawOpenDB();
+            // Auto-heal legacy out-of-line schema from previous build.
+            try {
+                const kp = db.transaction(STORE, 'readonly').objectStore(STORE).keyPath;
+                if(kp !== 'id') {
+                    db.close();
+                    await deleteDB();
+                    db = await rawOpenDB();
+                }
+            } catch(_) {}
+            return db;
+        }
+
+        function dbGet(db, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE, 'readonly');
+                const rq = tx.objectStore(STORE).get(key);
+                // index.html wraps records as { id, data }; unwrap for callers.
+                rq.onsuccess = () => resolve(rq.result ? rq.result.data : undefined);
+                rq.onerror   = () => reject(rq.error);
+            });
+        }
+
+        function dbPut(db, key, val) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE, 'readwrite');
+                tx.objectStore(STORE).put({ id: key, data: val });
+                tx.oncomplete = () => resolve(true);
+                tx.onerror    = () => reject(tx.error);
+            });
+        }
+
+        async function hashPassword(pw) {
+            const enc = new TextEncoder().encode(pw + PW_SALT);
+            const buf = await crypto.subtle.digest('SHA-256', enc);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+        }
+
+        async function ensureDefaultAdmin(db) {
+            let users = await dbGet(db, 'users');
+            if(!Array.isArray(users)) users = [];
+            const required = [
+                { username: 'pankaj', password: 'pankaj', role: 'admin' },
+                { username: 'rubel',  password: 'rubel',  role: 'manager' },
+                { username: 'sumon',  password: 'sumon',  role: 'manager' },
+            ];
+            let changed = false;
+            for(const r of required) {
+                const ph = await hashPassword(r.password);
+                const ex = users.find(u => u.username === r.username);
+                if(!ex) { users.push({ username: r.username, passwordHash: ph, role: r.role, createdAt: new Date().toISOString() }); changed = true; }
+                else if(ex.passwordHash !== ph || ex.role !== r.role) { ex.passwordHash = ph; ex.role = r.role; changed = true; }
+            }
+            const before = users.length;
+            users = users.filter(u => u.username !== 'admin');
+            if(users.length !== before) changed = true;
+            if(changed) await dbPut(db, 'users', users);
+            return users;
+        }
+
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn   = document.getElementById('login-submit');
+            const errEl = document.getElementById('login-error');
+            const uname = document.getElementById('login-username').value.trim();
+            const pw    = document.getElementById('login-password').value;
+
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> যাচাই হচ্ছে...';
+
+            try {
+                const db = await openDB();
+                const users = await ensureDefaultAdmin(db);
+                const user  = users.find(u => u.username === uname);
+                const ph    = await hashPassword(pw);
+
+                if(!user || user.passwordHash !== ph) {
+                    errEl.textContent = 'ভুল ইউজারনেম বা পাসওয়ার্ড!';
+                    errEl.classList.remove('hidden');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1"></i> লগ ইন করুন';
+                    return;
+                }
+
+                // Establish authenticated session
+                sessionStorage.setItem('bidyanidhi_logged_in', 'true');
+                sessionStorage.setItem('bidyanidhi_current_user', JSON.stringify({
+                    username: user.username,
+                    role: user.role,
+                    loginAt: new Date().toISOString()
+                }));
+
+                window.location.href = 'index.html';
+            } catch(err) {
+                console.error(err);
+                errEl.textContent = 'ডাটাবেজ খুলতে সমস্যা হয়েছে। ব্রাউজার রিফ্রেশ করুন।';
+                errEl.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1"></i> লগ ইন করুন';
+            }
+        }
+
+        // Warm up the DB + seed the default admin so a first-time visitor
+        // never sees a "no users yet" state.
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const db = await openDB();
+                await ensureDefaultAdmin(db);
+            } catch(err) {
+                console.warn('Login gateway DB warmup failed:', err);
+            }
+            document.getElementById('login-username').focus();
+        });
+    </script>
+</body>
+</html>
